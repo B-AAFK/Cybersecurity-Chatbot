@@ -77,14 +77,13 @@ namespace ST10444262_Part3.Backend.Chatbot
 
         }
         //------------------------------------------------------------------------------------------//
-
         /// <summary>
         /// Plays jingle throughout the chatbot
         /// </summary>
         private void PlayJingle()
         {
             var assembly = Assembly.GetExecutingAssembly();
-            var resourceName = "ST10444262_Part3.Jingle.wav"; // Adjust this to match your actual namespace
+            var resourceName = "ST10444262_Part3.Jingle.wav"; 
 
             Stream? stream = assembly.GetManifestResourceStream(resourceName);
 
