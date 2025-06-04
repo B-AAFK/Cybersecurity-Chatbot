@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ST10444262_Part3.Backend.Chatbot
+{
+    class User
+    {
+        //Default Constructor
+        public User()
+        {
+
+        }
+        //------------------------------------------------------------------------------------------//
+
+        /// <summary>
+        /// Sets and gets the users name
+        /// </summary>
+        public string UserName { get; set; } = "john";
+
+        //------------------------------------------------------------------------------------------//
+
+        /// <summary>
+        /// Sets and gets the last that was asked about so that if the user is confused it can be shown again
+        /// </summary>
+        public string Topic { get; set; }
+
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        ///  Tracks what keyword responses have been used
+        /// </summary>
+        public Dictionary<string, Queue<string>> keywordResponseTracker = new();
+
+        //------------------------------------------------------------------------------------------//
+
+        /// <summary>
+        /// Stores users question history which can be called to display all the questions previously asked
+        /// </summary>
+        public List<string> userQuestionHistory = new List<string>();
+
+        //------------------------------------------------------------------------------------------//
+
+        /// <summary>
+        /// Stores how many times each topic has been asked
+        /// </summary>
+        public Dictionary<string, int> topicFrequency = new Dictionary<string, int>();
+
+        //------------------------------------------------------------------------------------------//
+       
+        /// <summary>
+        /// Stores the boolean value if the program must wait for user response or not
+        /// </summary>
+        public Boolean awaitingTopicInterest { get; set; }
+
+    }
+}
+//---------------------END OF FILE------------------------------------------------------------------//
