@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Media;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -82,26 +83,19 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// </summary>
         private void PlayJingle()
         {
-            //Dynamic audio file path can work regardless of which device
-            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Jingle.wav");
+            var assembly = Assembly.GetExecutingAssembly();
+            var resourceName = "ST10444262_Part3.Jingle.wav"; // Adjust this to match your actual namespace
 
-            //Check if file exists
-            if (File.Exists(filePath))
+            Stream? stream = assembly.GetManifestResourceStream(resourceName);
+
+            if (stream != null)
             {
-
-                //Create a new soundPlayer object and pass the file location through it
-                SoundPlayer bot = new SoundPlayer(filePath);
-
-                //Load the audio file
-                bot.Load();
-
-                //play task in the background
+                SoundPlayer bot = new SoundPlayer(stream);
                 Task.Run(() => bot.PlayLooping());
             }
             else
             {
-                //Output error message if not found
-                MessageBox.Show("ingle Audio .wav does not exist.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Jingle audio resource not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

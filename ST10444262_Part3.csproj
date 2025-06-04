@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Jingle.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Jingle.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Backend\Cybersecurity Quiz\" />
     <Folder Include="Backend\Activity Log\" />
     <Folder Include="Backend\Task &amp; Reminder\" />
