@@ -124,6 +124,7 @@
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(643, 405);
+            tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.TabIndex = 0;
             // 
             // Home
@@ -150,6 +151,7 @@
             btnSignUp.TabIndex = 1;
             btnSignUp.Text = "Sign up";
             btnSignUp.UseVisualStyleBackColor = false;
+            btnSignUp.Click += btnSignUp_Click;
             // 
             // btnLogin
             // 
@@ -161,6 +163,7 @@
             btnLogin.TabIndex = 0;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.Click += btnLogin_Click;
             // 
             // TaskReminder
             // 
@@ -411,6 +414,7 @@
             // 
             // RichTxtChatbot
             // 
+            RichTxtChatbot.BackColor = SystemColors.ActiveCaption;
             RichTxtChatbot.Location = new Point(21, 6);
             RichTxtChatbot.Name = "RichTxtChatbot";
             RichTxtChatbot.ReadOnly = true;
@@ -464,6 +468,7 @@
             btnLoginBack.TabIndex = 6;
             btnLoginBack.Text = "Back";
             btnLoginBack.UseVisualStyleBackColor = true;
+            btnLoginBack.Click += btnLoginBack_Click;
             // 
             // btnUserLogin
             // 
@@ -474,6 +479,7 @@
             btnUserLogin.TabIndex = 5;
             btnUserLogin.Text = "Login";
             btnUserLogin.UseVisualStyleBackColor = true;
+            btnUserLogin.Click += btnUserLogin_Click;
             // 
             // lblLogin
             // 
@@ -627,6 +633,7 @@
             btnUserBack.TabIndex = 1;
             btnUserBack.Text = "Back";
             btnUserBack.UseVisualStyleBackColor = true;
+            btnUserBack.Click += btnUserBack_Click;
             // 
             // btnSignupConfirm
             // 
@@ -637,6 +644,7 @@
             btnSignupConfirm.TabIndex = 0;
             btnSignupConfirm.Text = "Confirm";
             btnSignupConfirm.UseVisualStyleBackColor = true;
+            btnSignupConfirm.Click += btnSignupConfirm_Click;
             // 
             // Welcome
             // 
@@ -659,6 +667,7 @@
             btnLogout.TabIndex = 1;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
             // 
             // lblWelcome
             // 
@@ -754,6 +763,7 @@
             btnExit.TabIndex = 6;
             btnExit.Text = "Exit";
             btnExit.UseVisualStyleBackColor = false;
+            btnExit.Click += btnExit_Click;
             // 
             // pctboxLogo
             // 
@@ -770,7 +780,7 @@
             lblTitle.BackColor = SystemColors.ActiveCaptionText;
             lblTitle.Font = new Font("Unispace", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = SystemColors.ControlLightLight;
-            lblTitle.Location = new Point(160, 12);
+            lblTitle.Location = new Point(156, 9);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(250, 23);
             lblTitle.TabIndex = 8;
@@ -780,23 +790,29 @@
             // 
             lblLogged.AutoSize = true;
             lblLogged.BackColor = SystemColors.ActiveCaptionText;
-            lblLogged.Font = new Font("Unispace", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblLogged.Font = new Font("Unispace", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblLogged.ForeColor = SystemColors.ControlLightLight;
-            lblLogged.Location = new Point(683, 21);
+            lblLogged.Location = new Point(13, 335);
             lblLogged.Name = "lblLogged";
             lblLogged.Size = new Size(70, 14);
             lblLogged.TabIndex = 9;
             lblLogged.Text = "logged in";
             // 
+            // timer1
+            // 
+            timer1.Enabled = true;
+            timer1.Interval = 1000;
+            timer1.Tick += timer1_Tick;
+            // 
             // lblDateTime
             // 
             lblDateTime.AutoSize = true;
             lblDateTime.BackColor = SystemColors.ActiveCaptionText;
-            lblDateTime.Font = new Font("Unispace", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDateTime.Font = new Font("Unispace", 6.749999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDateTime.ForeColor = SystemColors.ControlLightLight;
-            lblDateTime.Location = new Point(456, 21);
+            lblDateTime.Location = new Point(588, 12);
             lblDateTime.Name = "lblDateTime";
-            lblDateTime.Size = new Size(70, 14);
+            lblDateTime.Size = new Size(59, 11);
             lblDateTime.TabIndex = 10;
             lblDateTime.Text = "Date/Time";
             // 

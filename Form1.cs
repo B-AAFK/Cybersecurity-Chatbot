@@ -1,6 +1,7 @@
 using ST10444262_Part3.Backend.Chatbot;
 using ST10444262_Part3.Backend.ChatBot_Responses;
 using System;
+using ST10444262_Part3.Backend.Home;
 
 namespace ST10444262_Part3
 {
@@ -10,11 +11,21 @@ namespace ST10444262_Part3
         private Worker myWorker = new Worker();
         //Create a Random object so that messages can be randomized
         private readonly Random random = new Random();
-
+        //------------------------------------------------------------------------------------------//
 
         public Form1()
         {
             InitializeComponent();
+            //Ensure the Homepage is shown
+            tabControl1.SelectedIndex = 0;
+            //hide the logged label
+            lblLogged.Visible = false;
+            //Disable all buttons
+            btnHome.Enabled = false;
+            btnTaskReminder.Enabled = false;
+            btnCybersecurityQuiz.Enabled = false;
+            btnChatbot.Enabled = false;
+            btnActivityLog.Enabled = false;
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -26,6 +37,7 @@ namespace ST10444262_Part3
         {
             //Switch to the chatbot page
             tabControl1.SelectedIndex = 3;
+            txtUserInput.Select();
 
             //Call the chatbot and initiate the chat
             Background myBackground = new Background();
@@ -45,6 +57,16 @@ namespace ST10444262_Part3
             txtUserInput.Clear();
         }
         //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// ChatBot 
+        /// Processes the user's input and determines the appropriate response based on the current state of the
+        /// conversation.
+        /// </summary>
+        /// <remarks>If the user is awaiting a response to a topic of interest, this method handles the
+        /// response accordingly. Otherwise, it delegates the input to be checked for recognized commands or
+        /// patterns.</remarks>
+        /// <param name="userInput">The input provided by the user. This value is trimmed and converted to lowercase before processing.</param>
+        /// <param name="outputBox">The <see cref="RichTextBox"/> where the chatbot's response will be displayed.</param>
         private void ProcessUserInput(string userInput, RichTextBox outputBox)
         {
             userInput = userInput.Trim().ToLower();
@@ -72,9 +94,151 @@ namespace ST10444262_Part3
 
             myWorker.CheckRecognised(userInput, outputBox);
         }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Signs up the user if all fields are filled in correctly
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnSignupConfirm_Click(object sender, EventArgs e)
+        {
+            //Create object and pass user data through
+            SignUp mySignUp = new SignUp();
+            var Sign = mySignUp.SignupUser(txtSignupUsername.Text, txtSignupName.Text, txtSignupPassword.Text, txtSignupConfirmPass.Text);
 
+            if (Sign)
+            {
+                //Adds the users data to a json
+                mySignUp.PopulateUser(txtSignupUsername.Text, txtSignupName.Text, txtSignupPassword.Text);
+                //ensure the chatbot has access to the users name for memory
+                myWorker.myUser.UserName = txtSignupName.Text;
+                //change the tab to the welcome page
+                tabControl1.SelectedIndex = 7;
+                //Sets the logged label heading and show it
+                lblLogged.Text = "Logged in as:\n" + TxtUserName.Text;
+                lblLogged.Visible = true;
+                //Set the welcome with user name
+                lblWelcome.Text = "Welcome " + myWorker.myUser.UserName;
+                //Clear all fields
+                txtSignupUsername.Text = "";
+                txtSignupName.Text = "";
+                txtSignupPassword.Text = "";
+                txtSignupConfirmPass.Text = "";
+                //Enable all buttons
+                btnHome.Enabled = true;
+                btnTaskReminder.Enabled = true;
+                btnCybersecurityQuiz.Enabled = true;
+                btnChatbot.Enabled = true;
+                btnActivityLog.Enabled = true;
+            }
 
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Takes user back to home page from SignUp page
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnUserBack_Click(object sender, EventArgs e)
+        {
+            //takes user back to home page
+            tabControl1.SelectedIndex = 0;
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Logs the user in if they have an account
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnUserLogin_Click(object sender, EventArgs e)
+        {
+            //Create SignIn instance
+            SignIn mySignIn = new SignIn();
 
+            //Create variable to store the name
+            string name = "";
+
+            if (mySignIn.Login(TxtUserName.Text, txtPassword.Text, out name))
+            {
+                //change the tab to the welcome page
+                tabControl1.SelectedIndex = 7;
+                //Sets the logged label heading and show it
+                lblLogged.Text = "Logged in as:\n" + name;
+                lblLogged.Visible = true;
+                //ensure the chatbot has access to the users name for memory
+                myWorker.myUser.UserName = name;
+                //Set the welcome with user name
+                lblWelcome.Text = "Welcome " + myWorker.myUser.UserName;
+                //Clear all fields
+                TxtUserName.Text = "";
+                txtPassword.Text = "";
+                //Enable all buttons
+                btnHome.Enabled = true;
+                btnTaskReminder.Enabled = true;
+                btnCybersecurityQuiz.Enabled = true;
+                btnChatbot.Enabled = true;
+                btnActivityLog.Enabled = true;
+
+            }
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Takes the user back to home page from SignIn page
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnLoginBack_Click(object sender, EventArgs e)
+        {
+            //takes user back to home page
+            tabControl1.SelectedIndex = 0;
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Takes user to login page
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            //takes user to login page
+            tabControl1.SelectedIndex = 5;
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Takes user to SignUp page
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnSignUp_Click(object sender, EventArgs e)
+        {
+            //takes user to sign up page
+            tabControl1.SelectedIndex = 6;
+        }
+        //------------------------------------------------------------------------------------------//
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            //takes the user to the home page
+            tabControl1.SelectedIndex = 0;
+            //changes the lblLogged
+            lblLogged.Text = "";
+            lblLogged.Visible = false;
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Sets the date and time to be displayed
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            lblDateTime.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy hh:mm:ss tt");
+        }
+        //------------------------------------------------------------------------------------------//
+        //Close the application
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 
 }

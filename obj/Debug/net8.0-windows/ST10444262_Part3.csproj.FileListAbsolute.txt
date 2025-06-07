@@ -15,3 +15,4 @@ C:\Users\USER-PC\Desktop\PROG6221\Assignments\PROG POE\ST10444262_Part3\obj\Debu
 C:\Users\USER-PC\Desktop\PROG6221\Assignments\PROG POE\ST10444262_Part3\obj\Debug\net8.0-windows\ST10444262_Part3.genruntimeconfig.cache
 C:\Users\USER-PC\Desktop\PROG6221\Assignments\PROG POE\ST10444262_Part3\obj\Debug\net8.0-windows\ref\ST10444262_Part3.dll
 C:\Users\USER-PC\Desktop\PROG6221\Assignments\PROG POE\ST10444262_Part3\obj\Debug\net8.0-windows\ST10444262_Part3.Properties.Resources.resources
+C:\Users\USER-PC\Desktop\PROG6221\Assignments\PROG POE\ST10444262_Part3\obj\Debug\net8.0-windows\ST10444262_Part3.sourcelink.json
