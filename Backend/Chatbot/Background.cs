@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Media;
 using System.Reflection;
@@ -12,6 +13,9 @@ namespace ST10444262_Part3.Backend.Chatbot
 {
     internal class Background
     {
+        //create soundplayer
+        private SoundPlayer _jinglePlayer;
+        private SoundPlayer _welcomePlayer;
         //------------------------------------------------------------------------------------------//
         //Default constructor
         public Background()
@@ -24,7 +28,7 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// </summary>
         public void ShowMenu(RichTextBox outputBox)
         {
-            
+
             //Chatbot logo
             outputBox.SelectionColor = Color.DarkCyan;
             outputBox.AppendText("╔══════════════════════════════════════════════╗\n");
@@ -48,26 +52,20 @@ namespace ST10444262_Part3.Backend.Chatbot
 
         }
         //------------------------------------------------------------------------------------------//
-        private SoundPlayer _welcomePlayer;
         /// <summary>
         /// Play welcome audio file (.wav)
         /// </summary>
         private void PlayWelcome()
         {
+            var assembly = Assembly.GetExecutingAssembly();
+            var resourceName = "ST10444262_Part3.ChatbotWelcome.wav";
 
-            //Dynamic audio file path can work regardless of which device
-            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "1 Chatbot Welcome (Ava).wav");
+            Stream? Stream = assembly.GetManifestResourceStream(resourceName);
 
-            //Check if file exists
-            if (File.Exists(filePath))
+            if (Stream != null)
             {
-                Task.Run(() =>
-                {
-                    using (SoundPlayer bot = new SoundPlayer(filePath))
-                    {
-                        bot.PlaySync(); // Blocks, but now in background
-                    }
-                });
+                _welcomePlayer = new SoundPlayer(Stream);
+                Task.Run(() => _welcomePlayer.PlaySync());
             }
             else
             {
@@ -83,19 +81,28 @@ namespace ST10444262_Part3.Backend.Chatbot
         private void PlayJingle()
         {
             var assembly = Assembly.GetExecutingAssembly();
-            var resourceName = "ST10444262_Part3.Jingle.wav"; 
+            var resourceName = "ST10444262_Part3.Jingle.wav";
 
             Stream? stream = assembly.GetManifestResourceStream(resourceName);
 
             if (stream != null)
             {
-                SoundPlayer bot = new SoundPlayer(stream);
-                Task.Run(() => bot.PlayLooping());
+                _jinglePlayer = new SoundPlayer(stream);
+                Task.Run(() => _jinglePlayer.PlayLooping());
             }
             else
             {
                 MessageBox.Show("Jingle audio resource not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Stops the jingle/Welcome audio.
+        /// </summary>
+        public void StopJingle()
+        {
+            _jinglePlayer?.Stop();
+            _welcomePlayer?.Stop();
         }
     }
 }

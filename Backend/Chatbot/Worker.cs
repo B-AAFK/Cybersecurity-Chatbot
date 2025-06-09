@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualBasic.ApplicationServices;
+using ST10444262_Part3.Backend.Chatbot.Task___Reminder;
 using ST10444262_Part3.Backend.ChatBot_Responses;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,9 @@ namespace ST10444262_Part3.Backend.Chatbot
 
         //Create User Object so that name can be added into it
         public readonly User myUser = new User();
+
+        //Create a TaskWorker object so that tasks can be handled
+        private TaskWorker myTasks = new TaskWorker();
 
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -131,6 +135,22 @@ namespace ST10444262_Part3.Backend.Chatbot
                     case "show me my history":
                         //call the method
                         DisplayHistory(outputBox);
+                        break;
+                    // For the user to add a task
+                    case string s when s.StartsWith("add task"):
+                        HandleAddTask(Input, outputBox);
+                        break;
+                    //Displays the users tasks if they have any
+                    case "view tasks":
+                        ChatbotDisplay(myTasks.ViewTasks(), outputBox);
+                        break;
+                    // To mark a task as complete
+                    case string s when s.StartsWith("complete task"):
+                        HandleCompleteTask(Input, outputBox);
+                        break;
+                    // Allows the user to delete a task
+                    case string s when s.StartsWith("delete task"):
+                        HandleDeleteTask(Input, outputBox);
                         break;
 
                     default:
@@ -530,8 +550,98 @@ namespace ST10444262_Part3.Backend.Chatbot
 
             return "Sorry, I don't have more info on that topic right now.";
         }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Handles the addition of a new task from user input, including optional reminders.
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="outputBox"></param>
+        private void HandleAddTask(string input, RichTextBox outputBox)
+        {
+            // Example input: add task | Enable 2FA | Secure all accounts | remind in 7 days
+            var parts = input.Split('|');
 
+            // Ensure at least title and description are provided
+            if (parts.Length < 3)
+            {
+                ChatbotDisplay("Please use format: add task | Title | Description | optional: remind in [x] days", outputBox);
+                return;
+            }
 
+            string title = parts[1].Trim();
+            string description = parts[2].Trim();
+            DateTime? reminder = null;
+
+            // Check for optional reminder info
+            if (parts.Length >= 4 && parts[3].Trim().ToLower().StartsWith("remind in"))
+            {
+                var words = parts[3].Trim().Split(' ');
+
+                // Try to parse the number of days for the reminder
+                if (int.TryParse(words[2], out int days))
+                {
+                    reminder = DateTime.Now.AddDays(days);
+                }
+            }
+
+            // Add task using task manager and display confirmation
+            ChatbotDisplay(myTasks.AddTask(title, description, reminder), outputBox);
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Handles deleting a task based on its index provided by the user.
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="outputBox"></param>
+        private void HandleDeleteTask(string input, RichTextBox outputBox)
+        {
+            // Split input and validate format
+            string[] parts = input.Split(' ');
+            if (parts.Length < 3 || !int.TryParse(parts[2], out int taskNumber))
+            {
+                ChatbotDisplay("Please use the format: delete task [task number]", outputBox);
+                return;
+            }
+
+            // Convert user-friendly 1-based index to 0-based index
+            int index = taskNumber - 1;
+
+            // Delete task and display result
+            string result = myTasks.DeleteTask(index);
+            ChatbotDisplay(result, outputBox);
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Marks a task as completed based on user input.
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="outputBox"></param>
+        private void HandleCompleteTask(string input, RichTextBox outputBox)
+        {
+            // Split input and validate format
+            string[] parts = input.Split(' ');
+            if (parts.Length < 3 || !int.TryParse(parts[2], out int taskNumber))
+            {
+                ChatbotDisplay("Please use the format: complete task [task number]", outputBox);
+                return;
+            }
+
+            // Convert user input to zero-based index
+            int index = taskNumber - 1;
+
+            // Complete task and display result
+            string result = myTasks.CompleteTask(index);
+            ChatbotDisplay(result, outputBox);
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// To allow reminders to be returned
+        /// </summary>
+        /// <returns></returns>
+        public List<TaskItem> CheckReminders()
+        {
+            return myTasks.GetDueReminders();
+        }
 
     }
 }

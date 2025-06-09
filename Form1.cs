@@ -1,4 +1,4 @@
-using ST10444262_Part3.Backend.Chatbot;
+﻿using ST10444262_Part3.Backend.Chatbot;
 using ST10444262_Part3.Backend.ChatBot_Responses;
 using System;
 using ST10444262_Part3.Backend.Home;
@@ -11,6 +11,8 @@ namespace ST10444262_Part3
         private Worker myWorker = new Worker();
         //Create a Random object so that messages can be randomized
         private readonly Random random = new Random();
+        //create object to call method
+        private Background myBackground;
         //------------------------------------------------------------------------------------------//
 
         public Form1()
@@ -22,10 +24,8 @@ namespace ST10444262_Part3
             lblLogged.Visible = false;
             //Disable all buttons
             btnHome.Enabled = false;
-            btnTaskReminder.Enabled = false;
-            btnCybersecurityQuiz.Enabled = false;
             btnChatbot.Enabled = false;
-            btnActivityLog.Enabled = false;
+
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -36,11 +36,11 @@ namespace ST10444262_Part3
         private void btnChatbot_Click(object sender, EventArgs e)
         {
             //Switch to the chatbot page
-            tabControl1.SelectedIndex = 3;
+            tabControl1.SelectedIndex = 1;
             txtUserInput.Select();
 
             //Call the chatbot and initiate the chat
-            Background myBackground = new Background();
+            myBackground = new Background();
             myBackground.ShowMenu(RichTxtChatbot);
         }
         //------------------------------------------------------------------------------------------//
@@ -55,6 +55,7 @@ namespace ST10444262_Part3
 
             //Clear the field
             txtUserInput.Clear();
+            txtUserInput.Select();
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -113,7 +114,7 @@ namespace ST10444262_Part3
                 //ensure the chatbot has access to the users name for memory
                 myWorker.myUser.UserName = txtSignupName.Text;
                 //change the tab to the welcome page
-                tabControl1.SelectedIndex = 7;
+                tabControl1.SelectedIndex = 4;
                 //Sets the logged label heading and show it
                 lblLogged.Text = "Logged in as:\n" + TxtUserName.Text;
                 lblLogged.Visible = true;
@@ -126,10 +127,7 @@ namespace ST10444262_Part3
                 txtSignupConfirmPass.Text = "";
                 //Enable all buttons
                 btnHome.Enabled = true;
-                btnTaskReminder.Enabled = true;
-                btnCybersecurityQuiz.Enabled = true;
                 btnChatbot.Enabled = true;
-                btnActivityLog.Enabled = true;
             }
 
         }
@@ -161,7 +159,7 @@ namespace ST10444262_Part3
             if (mySignIn.Login(TxtUserName.Text, txtPassword.Text, out name))
             {
                 //change the tab to the welcome page
-                tabControl1.SelectedIndex = 7;
+                tabControl1.SelectedIndex = 4;
                 //Sets the logged label heading and show it
                 lblLogged.Text = "Logged in as:\n" + name;
                 lblLogged.Visible = true;
@@ -174,10 +172,7 @@ namespace ST10444262_Part3
                 txtPassword.Text = "";
                 //Enable all buttons
                 btnHome.Enabled = true;
-                btnTaskReminder.Enabled = true;
-                btnCybersecurityQuiz.Enabled = true;
                 btnChatbot.Enabled = true;
-                btnActivityLog.Enabled = true;
 
             }
         }
@@ -201,7 +196,7 @@ namespace ST10444262_Part3
         private void btnLogin_Click(object sender, EventArgs e)
         {
             //takes user to login page
-            tabControl1.SelectedIndex = 5;
+            tabControl1.SelectedIndex = 2;
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -212,7 +207,7 @@ namespace ST10444262_Part3
         private void btnSignUp_Click(object sender, EventArgs e)
         {
             //takes user to sign up page
-            tabControl1.SelectedIndex = 6;
+            tabControl1.SelectedIndex = 3;
         }
         //------------------------------------------------------------------------------------------//
         private void btnLogout_Click(object sender, EventArgs e)
@@ -225,19 +220,41 @@ namespace ST10444262_Part3
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
-        /// Sets the date and time to be displayed
+        /// Sets the date and time to be displayed and checks for task reminders
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void timer1_Tick(object sender, EventArgs e)
         {
             lblDateTime.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy hh:mm:ss tt");
+
+            // Check for task reminders
+            var dueTasks = myWorker.CheckReminders();
+            foreach (var reminder in dueTasks)
+            {
+                myWorker.ChatbotDisplay($"🔔 Reminder: \"{reminder.Title}\" is due!\n{reminder.Description}", RichTxtChatbot);
+            }
         }
         //------------------------------------------------------------------------------------------//
         //Close the application
         private void btnExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Takes the user to the home page
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            // Stop music if it's playing
+            myBackground?.StopJingle();
+            //change tabs
+            tabControl1.SelectedIndex = 4;
+            //clear the richtextbox
+            RichTxtChatbot.Clear();
         }
     }
 

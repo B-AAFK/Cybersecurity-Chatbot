@@ -17,9 +17,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Backend\Cybersecurity Quiz\" />
-    <Folder Include="Backend\Activity Log\" />
-    <Folder Include="Backend\Task &amp; Reminder\" />
+    <Folder Include="Backend\Chatbot\Cybersecurity Quiz\" />
+    <Folder Include="Backend\Chatbot\Activity Log\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ChatbotWelcome.wav" />
   </ItemGroup>
 
   <ItemGroup>

@@ -34,32 +34,10 @@
             Home = new TabPage();
             btnSignUp = new Button();
             btnLogin = new Button();
-            TaskReminder = new TabPage();
-            btnTaskList = new Button();
-            btnAddTask = new Button();
-            TaskListBox = new ListBox();
-            CybersecurityQuiz = new TabPage();
-            btnRetry = new Button();
-            txtScore = new TextBox();
-            lblScore = new Label();
-            lblAnswer = new Label();
-            lblQuestion = new Label();
-            RbtnD = new RadioButton();
-            RbtnC = new RadioButton();
-            lblD = new Label();
-            lblC = new Label();
-            RbtnB = new RadioButton();
-            lblB = new Label();
-            lblA = new Label();
-            RbtnA = new RadioButton();
-            btnStartQuiz = new Button();
-            btnQuizBack = new Button();
             Chatbot = new TabPage();
             btnEnter = new Button();
             txtUserInput = new TextBox();
             RichTxtChatbot = new RichTextBox();
-            ActivityLog = new TabPage();
-            ActivityListBox = new ListBox();
             Login = new TabPage();
             btnLoginBack = new Button();
             btnUserLogin = new Button();
@@ -83,13 +61,8 @@
             Welcome = new TabPage();
             btnLogout = new Button();
             lblWelcome = new Label();
-            TaskList = new TabPage();
-            btnTaskListBack = new Button();
             btnHome = new Button();
-            btnTaskReminder = new Button();
-            btnCybersecurityQuiz = new Button();
             btnChatbot = new Button();
-            btnActivityLog = new Button();
             btnExit = new Button();
             pctboxLogo = new PictureBox();
             lblTitle = new Label();
@@ -98,28 +71,20 @@
             lblDateTime = new Label();
             tabControl1.SuspendLayout();
             Home.SuspendLayout();
-            TaskReminder.SuspendLayout();
-            CybersecurityQuiz.SuspendLayout();
             Chatbot.SuspendLayout();
-            ActivityLog.SuspendLayout();
             Login.SuspendLayout();
             SignUp.SuspendLayout();
             Welcome.SuspendLayout();
-            TaskList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pctboxLogo).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
             // 
             tabControl1.Controls.Add(Home);
-            tabControl1.Controls.Add(TaskReminder);
-            tabControl1.Controls.Add(CybersecurityQuiz);
             tabControl1.Controls.Add(Chatbot);
-            tabControl1.Controls.Add(ActivityLog);
             tabControl1.Controls.Add(Login);
             tabControl1.Controls.Add(SignUp);
             tabControl1.Controls.Add(Welcome);
-            tabControl1.Controls.Add(TaskList);
             tabControl1.Location = new Point(156, 42);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
@@ -165,221 +130,6 @@
             btnLogin.UseVisualStyleBackColor = false;
             btnLogin.Click += btnLogin_Click;
             // 
-            // TaskReminder
-            // 
-            TaskReminder.Controls.Add(btnTaskList);
-            TaskReminder.Controls.Add(btnAddTask);
-            TaskReminder.Controls.Add(TaskListBox);
-            TaskReminder.Location = new Point(4, 24);
-            TaskReminder.Name = "TaskReminder";
-            TaskReminder.Padding = new Padding(3);
-            TaskReminder.Size = new Size(635, 377);
-            TaskReminder.TabIndex = 1;
-            TaskReminder.Text = "Task & Reminder";
-            TaskReminder.UseVisualStyleBackColor = true;
-            // 
-            // btnTaskList
-            // 
-            btnTaskList.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnTaskList.Location = new Point(15, 326);
-            btnTaskList.Name = "btnTaskList";
-            btnTaskList.Size = new Size(161, 31);
-            btnTaskList.TabIndex = 3;
-            btnTaskList.Text = "Task List";
-            btnTaskList.UseVisualStyleBackColor = true;
-            // 
-            // btnAddTask
-            // 
-            btnAddTask.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAddTask.Location = new Point(296, 326);
-            btnAddTask.Name = "btnAddTask";
-            btnAddTask.Size = new Size(161, 31);
-            btnAddTask.TabIndex = 2;
-            btnAddTask.Text = "Add Task";
-            btnAddTask.UseVisualStyleBackColor = true;
-            // 
-            // TaskListBox
-            // 
-            TaskListBox.FormattingEnabled = true;
-            TaskListBox.ItemHeight = 15;
-            TaskListBox.Location = new Point(6, 15);
-            TaskListBox.Name = "TaskListBox";
-            TaskListBox.Size = new Size(457, 274);
-            TaskListBox.TabIndex = 1;
-            // 
-            // CybersecurityQuiz
-            // 
-            CybersecurityQuiz.Controls.Add(btnRetry);
-            CybersecurityQuiz.Controls.Add(txtScore);
-            CybersecurityQuiz.Controls.Add(lblScore);
-            CybersecurityQuiz.Controls.Add(lblAnswer);
-            CybersecurityQuiz.Controls.Add(lblQuestion);
-            CybersecurityQuiz.Controls.Add(RbtnD);
-            CybersecurityQuiz.Controls.Add(RbtnC);
-            CybersecurityQuiz.Controls.Add(lblD);
-            CybersecurityQuiz.Controls.Add(lblC);
-            CybersecurityQuiz.Controls.Add(RbtnB);
-            CybersecurityQuiz.Controls.Add(lblB);
-            CybersecurityQuiz.Controls.Add(lblA);
-            CybersecurityQuiz.Controls.Add(RbtnA);
-            CybersecurityQuiz.Controls.Add(btnStartQuiz);
-            CybersecurityQuiz.Controls.Add(btnQuizBack);
-            CybersecurityQuiz.Location = new Point(4, 24);
-            CybersecurityQuiz.Name = "CybersecurityQuiz";
-            CybersecurityQuiz.Padding = new Padding(3);
-            CybersecurityQuiz.Size = new Size(635, 377);
-            CybersecurityQuiz.TabIndex = 2;
-            CybersecurityQuiz.Text = "Cybersecurity Quiz";
-            CybersecurityQuiz.UseVisualStyleBackColor = true;
-            // 
-            // btnRetry
-            // 
-            btnRetry.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRetry.Location = new Point(194, 334);
-            btnRetry.Name = "btnRetry";
-            btnRetry.Size = new Size(161, 37);
-            btnRetry.TabIndex = 14;
-            btnRetry.Text = "Retry";
-            btnRetry.UseVisualStyleBackColor = true;
-            // 
-            // txtScore
-            // 
-            txtScore.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtScore.Location = new Point(340, 266);
-            txtScore.Name = "txtScore";
-            txtScore.Size = new Size(38, 33);
-            txtScore.TabIndex = 13;
-            // 
-            // lblScore
-            // 
-            lblScore.AutoSize = true;
-            lblScore.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
-            lblScore.Location = new Point(337, 246);
-            lblScore.Name = "lblScore";
-            lblScore.Size = new Size(41, 17);
-            lblScore.TabIndex = 12;
-            lblScore.Text = "Score";
-            // 
-            // lblAnswer
-            // 
-            lblAnswer.AutoSize = true;
-            lblAnswer.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblAnswer.Location = new Point(18, 211);
-            lblAnswer.Name = "lblAnswer";
-            lblAnswer.Size = new Size(52, 17);
-            lblAnswer.TabIndex = 11;
-            lblAnswer.Text = "Answer";
-            // 
-            // lblQuestion
-            // 
-            lblQuestion.AutoSize = true;
-            lblQuestion.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblQuestion.Location = new Point(15, 18);
-            lblQuestion.Name = "lblQuestion";
-            lblQuestion.Size = new Size(63, 17);
-            lblQuestion.TabIndex = 10;
-            lblQuestion.Text = "Question";
-            // 
-            // RbtnD
-            // 
-            RbtnD.AutoSize = true;
-            RbtnD.Location = new Point(45, 176);
-            RbtnD.Name = "RbtnD";
-            RbtnD.Size = new Size(14, 13);
-            RbtnD.TabIndex = 9;
-            RbtnD.TabStop = true;
-            RbtnD.UseVisualStyleBackColor = true;
-            // 
-            // RbtnC
-            // 
-            RbtnC.AutoSize = true;
-            RbtnC.Location = new Point(45, 146);
-            RbtnC.Name = "RbtnC";
-            RbtnC.Size = new Size(14, 13);
-            RbtnC.TabIndex = 8;
-            RbtnC.TabStop = true;
-            RbtnC.UseVisualStyleBackColor = true;
-            // 
-            // lblD
-            // 
-            lblD.AutoSize = true;
-            lblD.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblD.Location = new Point(13, 168);
-            lblD.Name = "lblD";
-            lblD.Size = new Size(26, 25);
-            lblD.TabIndex = 7;
-            lblD.Text = "D";
-            // 
-            // lblC
-            // 
-            lblC.AutoSize = true;
-            lblC.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblC.Location = new Point(15, 137);
-            lblC.Name = "lblC";
-            lblC.Size = new Size(24, 25);
-            lblC.TabIndex = 6;
-            lblC.Text = "C";
-            // 
-            // RbtnB
-            // 
-            RbtnB.AutoSize = true;
-            RbtnB.Location = new Point(45, 117);
-            RbtnB.Name = "RbtnB";
-            RbtnB.Size = new Size(14, 13);
-            RbtnB.TabIndex = 5;
-            RbtnB.TabStop = true;
-            RbtnB.UseVisualStyleBackColor = true;
-            // 
-            // lblB
-            // 
-            lblB.AutoSize = true;
-            lblB.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblB.Location = new Point(15, 108);
-            lblB.Name = "lblB";
-            lblB.Size = new Size(24, 25);
-            lblB.TabIndex = 4;
-            lblB.Text = "B";
-            // 
-            // lblA
-            // 
-            lblA.AutoSize = true;
-            lblA.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblA.Location = new Point(14, 79);
-            lblA.Name = "lblA";
-            lblA.Size = new Size(25, 25);
-            lblA.TabIndex = 3;
-            lblA.Text = "A";
-            // 
-            // RbtnA
-            // 
-            RbtnA.AutoSize = true;
-            RbtnA.Location = new Point(45, 88);
-            RbtnA.Name = "RbtnA";
-            RbtnA.Size = new Size(14, 13);
-            RbtnA.TabIndex = 2;
-            RbtnA.TabStop = true;
-            RbtnA.UseVisualStyleBackColor = true;
-            // 
-            // btnStartQuiz
-            // 
-            btnStartQuiz.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
-            btnStartQuiz.Location = new Point(220, 141);
-            btnStartQuiz.Name = "btnStartQuiz";
-            btnStartQuiz.Size = new Size(158, 35);
-            btnStartQuiz.TabIndex = 1;
-            btnStartQuiz.Text = "Start Quiz";
-            btnStartQuiz.UseVisualStyleBackColor = true;
-            // 
-            // btnQuizBack
-            // 
-            btnQuizBack.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnQuizBack.Location = new Point(6, 334);
-            btnQuizBack.Name = "btnQuizBack";
-            btnQuizBack.Size = new Size(161, 37);
-            btnQuizBack.TabIndex = 0;
-            btnQuizBack.Text = "Back";
-            btnQuizBack.UseVisualStyleBackColor = true;
-            // 
             // Chatbot
             // 
             Chatbot.Controls.Add(btnEnter);
@@ -421,26 +171,6 @@
             RichTxtChatbot.Size = new Size(545, 262);
             RichTxtChatbot.TabIndex = 1;
             RichTxtChatbot.Text = "";
-            // 
-            // ActivityLog
-            // 
-            ActivityLog.Controls.Add(ActivityListBox);
-            ActivityLog.Location = new Point(4, 24);
-            ActivityLog.Name = "ActivityLog";
-            ActivityLog.Padding = new Padding(3);
-            ActivityLog.Size = new Size(635, 377);
-            ActivityLog.TabIndex = 4;
-            ActivityLog.Text = "Activity Log";
-            ActivityLog.UseVisualStyleBackColor = true;
-            // 
-            // ActivityListBox
-            // 
-            ActivityListBox.FormattingEnabled = true;
-            ActivityListBox.ItemHeight = 15;
-            ActivityListBox.Location = new Point(51, 34);
-            ActivityListBox.Name = "ActivityListBox";
-            ActivityListBox.Size = new Size(542, 304);
-            ActivityListBox.TabIndex = 0;
             // 
             // Login
             // 
@@ -679,27 +409,6 @@
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Welcome";
             // 
-            // TaskList
-            // 
-            TaskList.Controls.Add(btnTaskListBack);
-            TaskList.Location = new Point(4, 24);
-            TaskList.Name = "TaskList";
-            TaskList.Padding = new Padding(3);
-            TaskList.Size = new Size(635, 377);
-            TaskList.TabIndex = 8;
-            TaskList.Text = "Task List";
-            TaskList.UseVisualStyleBackColor = true;
-            // 
-            // btnTaskListBack
-            // 
-            btnTaskListBack.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnTaskListBack.Location = new Point(6, 327);
-            btnTaskListBack.Name = "btnTaskListBack";
-            btnTaskListBack.Size = new Size(127, 32);
-            btnTaskListBack.TabIndex = 0;
-            btnTaskListBack.Text = "Back";
-            btnTaskListBack.UseVisualStyleBackColor = true;
-            // 
             // btnHome
             // 
             btnHome.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -709,31 +418,12 @@
             btnHome.TabIndex = 1;
             btnHome.Text = "Home";
             btnHome.UseVisualStyleBackColor = true;
-            // 
-            // btnTaskReminder
-            // 
-            btnTaskReminder.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnTaskReminder.Location = new Point(13, 174);
-            btnTaskReminder.Name = "btnTaskReminder";
-            btnTaskReminder.Size = new Size(127, 23);
-            btnTaskReminder.TabIndex = 2;
-            btnTaskReminder.Text = "Task and Reminders";
-            btnTaskReminder.UseVisualStyleBackColor = true;
-            // 
-            // btnCybersecurityQuiz
-            // 
-            btnCybersecurityQuiz.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCybersecurityQuiz.Location = new Point(14, 203);
-            btnCybersecurityQuiz.Name = "btnCybersecurityQuiz";
-            btnCybersecurityQuiz.Size = new Size(126, 23);
-            btnCybersecurityQuiz.TabIndex = 3;
-            btnCybersecurityQuiz.Text = "Cybersecurity Quiz";
-            btnCybersecurityQuiz.UseVisualStyleBackColor = true;
+            btnHome.Click += btnHome_Click;
             // 
             // btnChatbot
             // 
             btnChatbot.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnChatbot.Location = new Point(14, 232);
+            btnChatbot.Location = new Point(14, 193);
             btnChatbot.Name = "btnChatbot";
             btnChatbot.Size = new Size(126, 23);
             btnChatbot.TabIndex = 4;
@@ -741,23 +431,13 @@
             btnChatbot.UseVisualStyleBackColor = true;
             btnChatbot.Click += btnChatbot_Click;
             // 
-            // btnActivityLog
-            // 
-            btnActivityLog.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnActivityLog.Location = new Point(14, 261);
-            btnActivityLog.Name = "btnActivityLog";
-            btnActivityLog.Size = new Size(126, 23);
-            btnActivityLog.TabIndex = 5;
-            btnActivityLog.Text = "Activity Log";
-            btnActivityLog.UseVisualStyleBackColor = true;
-            // 
             // btnExit
             // 
             btnExit.BackColor = SystemColors.Desktop;
             btnExit.FlatStyle = FlatStyle.System;
             btnExit.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnExit.ForeColor = SystemColors.ActiveCaptionText;
-            btnExit.Location = new Point(13, 415);
+            btnExit.Location = new Point(14, 400);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(126, 23);
             btnExit.TabIndex = 6;
@@ -792,7 +472,7 @@
             lblLogged.BackColor = SystemColors.ActiveCaptionText;
             lblLogged.Font = new Font("Unispace", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblLogged.ForeColor = SystemColors.ControlLightLight;
-            lblLogged.Location = new Point(13, 335);
+            lblLogged.Location = new Point(12, 249);
             lblLogged.Name = "lblLogged";
             lblLogged.Size = new Size(70, 14);
             lblLogged.TabIndex = 9;
@@ -827,29 +507,21 @@
             Controls.Add(lblLogged);
             Controls.Add(lblTitle);
             Controls.Add(btnExit);
-            Controls.Add(btnActivityLog);
             Controls.Add(btnChatbot);
-            Controls.Add(btnCybersecurityQuiz);
-            Controls.Add(btnTaskReminder);
             Controls.Add(btnHome);
             Controls.Add(tabControl1);
             Name = "Form1";
             Text = "Form1";
             tabControl1.ResumeLayout(false);
             Home.ResumeLayout(false);
-            TaskReminder.ResumeLayout(false);
-            CybersecurityQuiz.ResumeLayout(false);
-            CybersecurityQuiz.PerformLayout();
             Chatbot.ResumeLayout(false);
             Chatbot.PerformLayout();
-            ActivityLog.ResumeLayout(false);
             Login.ResumeLayout(false);
             Login.PerformLayout();
             SignUp.ResumeLayout(false);
             SignUp.PerformLayout();
             Welcome.ResumeLayout(false);
             Welcome.PerformLayout();
-            TaskList.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pctboxLogo).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -859,15 +531,9 @@
 
         private TabControl tabControl1;
         private TabPage Home;
-        private TabPage TaskReminder;
-        private TabPage CybersecurityQuiz;
         private TabPage Chatbot;
-        private TabPage ActivityLog;
         private Button btnHome;
-        private Button btnTaskReminder;
-        private Button btnCybersecurityQuiz;
         private Button btnChatbot;
-        private Button btnActivityLog;
         private Button btnExit;
         private PictureBox pctboxLogo;
         private Label lblTitle;
@@ -879,30 +545,9 @@
         private TabPage Login;
         private TabPage SignUp;
         private TabPage Welcome;
-        private TabPage TaskList;
-        private ListBox TaskListBox;
-        private Button btnTaskListBack;
-        private Button btnTaskList;
-        private Button btnAddTask;
-        private Button btnQuizBack;
         private Button btnEnter;
         private TextBox txtUserInput;
         private RichTextBox RichTxtChatbot;
-        private RadioButton RbtnB;
-        private Label lblB;
-        private Label lblA;
-        private RadioButton RbtnA;
-        private Button btnStartQuiz;
-        private Label lblScore;
-        private Label lblAnswer;
-        private Label lblQuestion;
-        private RadioButton RbtnD;
-        private RadioButton RbtnC;
-        private Label lblD;
-        private Label lblC;
-        private Button btnRetry;
-        private TextBox txtScore;
-        private ListBox ActivityListBox;
         private Label lblPassword;
         private Label lblUsername;
         private TextBox txtPassword;
