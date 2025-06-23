@@ -72,6 +72,44 @@ namespace ST10444262_Part3
         {
             userInput = userInput.Trim().ToLower();
 
+
+            //Checks if the user is using the quiz feature
+            if (myWorker.myUser.IsInQuiz)
+            {
+                outputBox.AppendText(myWorker.myUser.UserName + ": " + userInput + "\n\n");
+                //add to question history
+                myWorker.myUser.userQuestionHistory.Add(userInput);
+                // Check the answer to the current question
+                var (isCorrect, feedback) = myWorker.quizWorker.CheckAnswer(userInput);
+                myWorker.ChatbotDisplay(feedback, outputBox);
+
+                // Increase score if correct
+                if (isCorrect)
+                {
+                    myWorker.myUser.QuizScore++;
+                }
+                // Get the next question after answering
+                var nextQuestion = myWorker.quizWorker.GetNextQuestion();
+
+                if (nextQuestion == null)
+                {
+                    myWorker.myUser.IsInQuiz = false;
+                    //Displays the score and feedback
+                    myWorker.ChatbotDisplay($"🎉 Quiz complete! Your score: {myWorker.myUser.QuizScore} /15 \n{myWorker.QuizScoreReturn()}", outputBox);
+                }
+                else
+                {
+                    string fullMessage = nextQuestion.Question + "\n";
+                    foreach (var choice in nextQuestion.Choices)
+                    {
+                        fullMessage += $"{choice.Key.ToUpper()}: {choice.Value}\n";
+                    }
+                    myWorker.ChatbotDisplay(fullMessage.Trim(), outputBox);
+                }
+
+                return;
+            }
+
             if (myWorker.myUser.awaitingTopicInterest)
             {
                 myWorker.myUser.awaitingTopicInterest = false;

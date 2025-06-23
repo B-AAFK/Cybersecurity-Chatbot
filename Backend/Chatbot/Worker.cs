@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualBasic.ApplicationServices;
+using ST10444262_Part3.Backend.Chatbot.Cybersecurity_Quiz;
 using ST10444262_Part3.Backend.Chatbot.Task___Reminder;
 using ST10444262_Part3.Backend.ChatBot_Responses;
 using System;
@@ -7,6 +8,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.VisualBasic;
 
 namespace ST10444262_Part3.Backend.Chatbot
 {
@@ -20,6 +22,9 @@ namespace ST10444262_Part3.Backend.Chatbot
 
         //Create a TaskWorker object so that tasks can be handled
         private TaskWorker myTasks = new TaskWorker();
+
+        //Create QuizWorker object
+        public QuizWorker quizWorker = new QuizWorker();
 
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -83,8 +88,8 @@ namespace ST10444262_Part3.Backend.Chatbot
                 switch (Input)
                 {
                     //To greet
-                    case "hi":
-                    case "hello":
+                    case ("hi"):
+                    case ("hello"):
                         ChatbotDisplay("\nHello " + myUser.UserName + "\n"
                                        + Response.RePromptUserOutput[random.Next(Response.RePromptUserOutput.Count)],
                             outputBox);
@@ -92,8 +97,8 @@ namespace ST10444262_Part3.Backend.Chatbot
                         myUser.userQuestionHistory.Add(Input);
                         break;
                     //Ask how you are doing
-                    case "how are you":
-                    case "how are you doing":
+                    case ("how are you"):
+                    case ("how are you doing"):
                         ChatbotDisplay("\nI'm doing as good as a computer can be\n"
                                        + Response.RePromptUserOutput[random.Next(Response.RePromptUserOutput.Count)],
                             outputBox);
@@ -101,7 +106,7 @@ namespace ST10444262_Part3.Backend.Chatbot
                         myUser.userQuestionHistory.Add(Input);
                         break;
                     //What th user can ask
-                    case "what can i ask you":
+                    case ("what can i ask you"):
                         ChatbotDisplay(
                             "\nYou can ask me about phishing emails, safe password practices or recognising suspicious links and other cybersecurity topics\n"
                             + Response.RePromptUserOutput[random.Next(Response.RePromptUserOutput.Count)], outputBox);
@@ -109,9 +114,9 @@ namespace ST10444262_Part3.Backend.Chatbot
                         myUser.userQuestionHistory.Add(Input);
                         break;
                     //How you can exit
-                    case "how can i exit":
-                    case "what can i do to leave the chatbot":
-                    case "how can i exit the chatbot":
+                    case ("how can i exit"):
+                    case ("what can i do to leave the chatbot"):
+                    case ("how can i exit the chatbot"):
                         ChatbotDisplay("\nTo exit the chatbot just type 'bye' or 'exit'\n"
                                        + Response.RePromptUserOutput[random.Next(Response.RePromptUserOutput.Count)],
                             outputBox);
@@ -119,20 +124,20 @@ namespace ST10444262_Part3.Backend.Chatbot
                         myUser.userQuestionHistory.Add(Input);
                         break;
                     //Saying goodbye to user
-                    case "bye":
-                    case "exit":
+                    case ("bye"):
+                    case ("exit"):
                         ChatbotDisplay("\nGoodbye " + myUser.UserName + " see you soon!\n", outputBox);
                         break;
                     //If the user is confused about a topic
-                    case "i don't understand":
-                    case "i don't know what you mean":
-                    case "i am confused":
+                    case ("i don't understand"):
+                    case ("i don't know what you mean"):
+                    case ("i am confused"):
                         DisplayLastTopic(outputBox, Input);
                         //add input to list
                         myUser.userQuestionHistory.Add(Input);
                         break;
                     //If the user wants to view their history
-                    case "show me my history":
+                    case ("show me my history"):
                         //call the method
                         DisplayHistory(outputBox);
                         break;
@@ -151,6 +156,14 @@ namespace ST10444262_Part3.Backend.Chatbot
                     // Allows the user to delete a task
                     case string s when s.StartsWith("delete task"):
                         HandleDeleteTask(Input, outputBox);
+                        break;
+                    case string s when s.Contains("start quiz"):
+                        // Set the user to be in quiz mode
+                        myUser.IsInQuiz = true;
+                        // Get the first question
+                        string firstQuestion = AskQuizQuestion();
+                        // Display the first question
+                        ChatbotDisplay(firstQuestion, outputBox);
                         break;
 
                     default:
@@ -512,9 +525,6 @@ namespace ST10444262_Part3.Backend.Chatbot
             return extra;
         }
 
-
-
-
         //------------------------------------------------------------------------------------------//
         public string GetFollowUpResponseForTopic()
         {
@@ -642,7 +652,62 @@ namespace ST10444262_Part3.Backend.Chatbot
         {
             return myTasks.GetDueReminders();
         }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// To initiate the quiz
+        /// </summary>
+        /// <returns></returns>
+        public string AskQuizQuestion()
+        {
+            var question = quizWorker.GetNextQuestion();
 
+            //fail-safe if there are no question (missing json)
+            if (question == null)
+            {
+                myUser.IsInQuiz = false;
+                return "Oops! No quiz questions available.";
+            }
+
+            string formatted = question.Question + "\n";
+            foreach (var choice in question.Choices)
+            {
+                formatted += $"{choice.Key.ToUpper()}: {choice.Value}\n";
+            }
+
+            return formatted;
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Returns the feedback based on quiz score
+        /// </summary>
+        /// <returns></returns>
+        public string QuizScoreReturn()
+        {
+            string QuizScore = "";
+            int score = myUser.QuizScore;
+
+            if (score == 0)
+            {
+                QuizScore = "I think that you need to do a bit more practice";
+            }
+
+            if (score >= 0 && score <= 10)
+            {
+                QuizScore = "I think you can do a bit better";
+            }
+
+            if (score >= 10 && score < 14)
+            {
+                QuizScore = "Great Job!";
+            }
+
+            if (score >= 14)
+            {
+                QuizScore = " You're a cybersecurity expert";
+            }
+            
+            return QuizScore;
+        }
     }
 }
 

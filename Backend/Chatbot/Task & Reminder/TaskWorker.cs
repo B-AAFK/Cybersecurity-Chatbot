@@ -56,9 +56,13 @@ namespace ST10444262_Part3.Backend.Chatbot.Task___Reminder
         public string CompleteTask(int index)
         {
             if (index < 0 || index >= userTasks.Count)
+            {
                 return "Invalid task number.";
+            }
+
             userTasks[index].IsCompleted = true;
             return $"Task {index + 1} marked as completed.";
+
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -69,7 +73,10 @@ namespace ST10444262_Part3.Backend.Chatbot.Task___Reminder
         public string DeleteTask(int index)
         {
             if (index < 0 || index >= userTasks.Count)
+            {
                 return "Invalid task number.";
+            }
+
             userTasks.RemoveAt(index);
             return $"Task {index + 1} deleted.";
         }

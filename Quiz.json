@@ -1,0 +1,168 @@
+[
+  {
+    "question": "Which of the following is considered a strong password?",
+    "choices": {
+      "a": "password123",
+      "b": "MyBirthday1995",
+      "c": "admin",
+      "d": "X#8vG!p@2L"
+    },
+    "correctAnswer": "d",
+    "answerRight": "Strong passwords use a mix of characters and are hard to guess.",
+    "answerWrong": "Weak passwords are predictable. Strong ones like 'X#8vG!p@2L' are better."
+  },
+  {
+    "question": "What does 'phishing' refer to in cybersecurity?",
+    "choices": {
+      "a": "A type of malware that steals data",
+      "b": "Monitoring user activity without consent",
+      "c": "Tricking people into giving personal info via fake emails",
+      "d": "Scanning systems for vulnerabilities"
+    },
+    "correctAnswer": "c",
+    "answerRight": "Phishing tricks users with fake emails or websites to steal info.",
+    "answerWrong": "Phishing is about social engineering, not malware or scanning."
+  },
+  {
+    "question": "Which port is typically used for HTTPS traffic?",
+    "choices": {
+      "a": "21",
+      "b": "80",
+      "c": "443",
+      "d": "22"
+    },
+    "correctAnswer": "c",
+    "answerRight": "Port 443 is used for secure HTTPS communication.",
+    "answerWrong": "HTTPS uses port 443, not 80 (which is HTTP) or others."
+  },
+  {
+    "question": "What is two-factor authentication (2FA)?",
+    "choices": {
+      "a": "Logging in with a username only",
+      "b": "Using two passwords",
+      "c": "A second layer of security using something you have or know",
+      "d": "An antivirus scan"
+    },
+    "correctAnswer": "c",
+    "answerRight": "2FA adds an extra step, like a code from your phone.",
+    "answerWrong": "2FA means more than just a password—it adds extra protection."
+  },
+  {
+    "question": "Which of these is an example of social engineering?",
+    "choices": {
+      "a": "SQL Injection",
+      "b": "Firewall misconfiguration",
+      "c": "A fake tech support call asking for login details",
+      "d": "Man-in-the-middle attack"
+    },
+    "correctAnswer": "c",
+    "answerRight": "Social engineering involves manipulating humans, not code.",
+    "answerWrong": "It’s about tricking people—not hacking code directly."
+  },
+  {
+    "question": "What does a VPN do?",
+    "choices": {
+      "a": "Speeds up your internet connection",
+      "b": "Provides antivirus protection",
+      "c": "Encrypts your internet traffic and hides your IP address",
+      "d": "Blocks ads"
+    },
+    "correctAnswer": "c",
+    "answerRight": "A VPN creates a secure tunnel and hides your real location.",
+    "answerWrong": "VPNs are for privacy and encryption, not speed or ads."
+  },
+  {
+    "question": "Which file extension is most likely to be dangerous?",
+    "choices": {
+      "a": ".jpg",
+      "b": ".pdf",
+      "c": ".exe",
+      "d": ".txt"
+    },
+    "correctAnswer": "c",
+    "answerRight": ".exe files are executable and can contain malware.",
+    "answerWrong": "Executable files like .exe can run code—be cautious!"
+  },
+  {
+    "question": "What is a common sign of a phishing website?",
+    "choices": {
+      "a": "It loads slowly",
+      "b": "The URL has spelling errors or strange characters",
+      "c": "It has a clean and professional design",
+      "d": "It asks for your birthday"
+    },
+    "correctAnswer": "b",
+    "answerRight": "Phishing sites often have weird URLs that mimic real ones.",
+    "answerWrong": "Legit URLs matter—spelling mistakes or odd characters are red flags."
+  },
+  {
+    "question": "True or False: Antivirus software can detect all types of malware.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "b",
+    "answerRight": "Correct. Antivirus can’t catch everything, especially new threats.",
+    "answerWrong": "Incorrect. No antivirus is 100% foolproof."
+  },
+  {
+    "question": "True or False: HTTPS guarantees that a website is safe.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "b",
+    "answerRight": "Right. HTTPS encrypts data but doesn’t mean the site is legit.",
+    "answerWrong": "Not always. Phishing sites can still use HTTPS."
+  },
+  {
+    "question": "True or False: Shoulder surfing is a form of attack.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "a",
+    "answerRight": "Correct. It’s when someone spies on your screen or keyboard.",
+    "answerWrong": "Wrong. Shoulder surfing is a real risk in public spaces."
+  },
+  {
+    "question": "True or False: Using the same password for every site is good for memory and security.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "b",
+    "answerRight": "Correct! Reusing passwords puts all your accounts at risk.",
+    "answerWrong": "Nope! One breach can expose all reused passwords."
+  },
+  {
+    "question": "True or False: A firewall can block unauthorized incoming connections.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "a",
+    "answerRight": "That’s right! Firewalls filter network traffic to prevent attacks.",
+    "answerWrong": "Incorrect. Firewalls are essential for blocking bad traffic."
+  },
+  {
+    "question": "True or False: Public Wi-Fi networks are always safe if they don’t require a password.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "b",
+    "answerRight": "Correct. Public Wi-Fi can be risky and easy to snoop on.",
+    "answerWrong": "That’s risky thinking! Open Wi-Fi can be a hacker’s playground."
+  },
+  {
+    "question": "True or False: Cybersecurity awareness training helps reduce human error.",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "correctAnswer": "a",
+    "answerRight": "Correct. Educated users are less likely to fall for attacks.",
+    "answerWrong": "Nope. Training is a major line of defense."
+  }
+]

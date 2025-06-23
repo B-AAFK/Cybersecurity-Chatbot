@@ -18,7 +18,7 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// <summary>
         /// Sets and gets the users name
         /// </summary>
-        public string UserName { get; set; } = "john";
+        public string UserName { get; set; }
 
         //------------------------------------------------------------------------------------------//
 
@@ -48,11 +48,21 @@ namespace ST10444262_Part3.Backend.Chatbot
         public Dictionary<string, int> topicFrequency = new Dictionary<string, int>();
 
         //------------------------------------------------------------------------------------------//
-       
+
         /// <summary>
         /// Stores the boolean value if the program must wait for user response or not
         /// </summary>
         public Boolean awaitingTopicInterest { get; set; }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Ensures the chatbot handles the quiz answers only
+        /// </summary>
+        public bool IsInQuiz { get; set; } = false;
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// the score for the quiz
+        /// </summary>
+        public int QuizScore { get; set; } = 0;
 
     }
 }

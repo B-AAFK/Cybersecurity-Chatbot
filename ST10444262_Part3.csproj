@@ -10,14 +10,15 @@
 
   <ItemGroup>
     <None Remove="Jingle.wav" />
+    <None Remove="Quiz.json" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Jingle.wav" />
+    <EmbeddedResource Include="Quiz.json" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Backend\Chatbot\Cybersecurity Quiz\" />
     <Folder Include="Backend\Chatbot\Activity Log\" />
   </ItemGroup>
 
