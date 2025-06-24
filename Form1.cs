@@ -110,9 +110,13 @@ namespace ST10444262_Part3
                 return;
             }
 
+            //checks if it is waiting for a topic interest response
             if (myWorker.myUser.awaitingTopicInterest)
             {
+                //sets the flag to false
                 myWorker.myUser.awaitingTopicInterest = false;
+
+                outputBox.AppendText(myWorker.myUser.UserName + ": " + userInput + "\n\n");
 
                 if (userInput == "yes")
                 {

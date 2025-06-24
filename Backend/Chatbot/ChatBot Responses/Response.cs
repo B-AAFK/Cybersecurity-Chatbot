@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ST10444262_Part3.Backend.Chatbot;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -57,11 +58,26 @@ namespace ST10444262_Part3.Backend.ChatBot_Responses
         /// </summary>
         public static readonly Dictionary<string, string> PhishingResponses = new Dictionary<string, string>
         {
-            { "what is phishing", "Phishing is a cyber attack where attackers trick you into revealing personal information by pretending to be someone you trust." },
-            { "how do i spot a phishing email", "Look for poor grammar, urgent requests, unfamiliar links, or suspicious attachments. Always verify the sender." },
-            { "what should i do if i receive a phishing email", "Do not click any links. Report it to your IT team or email provider and delete the message." },
-            { "can phishing happen outside of email", "Yes, phishing can occur via text messages (smishing), phone calls (vishing), or even fake websites." },
-            { "why is phishing dangerous", "Phishing can lead to identity theft, financial loss, or unauthorized access to sensitive accounts." }
+            {
+                "what is phishing",
+                "Phishing is a cyber attack where attackers trick you into revealing personal information by pretending to be someone you trust."
+            },
+            {
+                "how do i spot a phishing email",
+                "Look for poor grammar, urgent requests, unfamiliar links, or suspicious attachments. Always verify the sender."
+            },
+            {
+                "what should i do if i receive a phishing email",
+                "Do not click any links. Report it to your IT team or email provider and delete the message."
+            },
+            {
+                "can phishing happen outside of email",
+                "Yes, phishing can occur via text messages (smishing), phone calls (vishing), or even fake websites."
+            },
+            {
+                "why is phishing dangerous",
+                "Phishing can lead to identity theft, financial loss, or unauthorized access to sensitive accounts."
+            }
         };
 
         //------------------------------------------------------------------------------------------//
@@ -70,11 +86,26 @@ namespace ST10444262_Part3.Backend.ChatBot_Responses
         /// </summary>
         public static readonly Dictionary<string, string> SafePasswordResponses = new Dictionary<string, string>
         {
-            { "what makes a password strong", "A strong password is long (at least 12 characters), uses upper and lower case letters, numbers, and symbols." },
-            { "should i reuse passwords", "Never reuse passwords across multiple sites. If one gets hacked, all your accounts are vulnerable." },
-            { "how can i remember all my passwords", "Use a password manager. It stores and encrypts your passwords securely." },
-            { "is it safe to write down passwords", "Not really. If you must write them down, store them in a locked, secure location—not on sticky notes!" },
-            { "how often should i change my password", "Change them regularly, especially if you suspect a breach. Every 3–6 months is a good rule of thumb." }
+            {
+                "what makes a password strong",
+                "A strong password is long (at least 12 characters), uses upper and lower case letters, numbers, and symbols."
+            },
+            {
+                "should i reuse passwords",
+                "Never reuse passwords across multiple sites. If one gets hacked, all your accounts are vulnerable."
+            },
+            {
+                "how can i remember all my passwords",
+                "Use a password manager. It stores and encrypts your passwords securely."
+            },
+            {
+                "is it safe to write down passwords",
+                "Not really. If you must write them down, store them in a locked, secure location—not on sticky notes!"
+            },
+            {
+                "how often should i change my password",
+                "Change them regularly, especially if you suspect a breach. Every 3–6 months is a good rule of thumb."
+            }
         };
 
         //------------------------------------------------------------------------------------------//
@@ -83,11 +114,26 @@ namespace ST10444262_Part3.Backend.ChatBot_Responses
         /// </summary>
         public static readonly Dictionary<string, string> SuspiciousLinkResponses = new Dictionary<string, string>
         {
-            { "how do i know if a link is safe to click", "Hover over the link to preview the full URL. Check for strange spellings or unfamiliar domains." },
-            { "what is a suspicious url", "It's a URL that looks odd, has strange characters, or mimics a known website (e.g., go0gle.com instead of google.com)." },
-            { "can a link look safe but still be dangerous", "Absolutely. Links can be masked to look safe but lead to malicious sites. Always verify before clicking." },
-            { "how can i preview a link without clicking it", "On desktop, hover your cursor over the link to see the real URL in the browser's status bar." },
-            { "what happens if i click a malicious link", "You could download malware, give up personal info, or be redirected to phishing sites. Close it and scan your system immediately." }
+            {
+                "how do i know if a link is safe to click",
+                "Hover over the link to preview the full URL. Check for strange spellings or unfamiliar domains."
+            },
+            {
+                "what is a suspicious url",
+                "It's a URL that looks odd, has strange characters, or mimics a known website (e.g., go0gle.com instead of google.com)."
+            },
+            {
+                "can a link look safe but still be dangerous",
+                "Absolutely. Links can be masked to look safe but lead to malicious sites. Always verify before clicking."
+            },
+            {
+                "how can i preview a link without clicking it",
+                "On desktop, hover your cursor over the link to see the real URL in the browser's status bar."
+            },
+            {
+                "what happens if i click a malicious link",
+                "You could download malware, give up personal info, or be redirected to phishing sites. Close it and scan your system immediately."
+            }
         };
 
         //------------------------------------------------------------------------------------------//
@@ -98,11 +144,11 @@ namespace ST10444262_Part3.Backend.ChatBot_Responses
         {
             ["keylogger"] = new List<string>
             {
-               "a keylogger is a type of malware that records every keystroke you type, often used to steal passwords or sensitive info.",
-               "if you suspect a keylogger, run a full antivirus scan and avoid typing personal data until you're sure you're clean.",
-               "keyloggers can be hardware or software-based. always be cautious when using public or shared computers.",
-               "using two-factor authentication can reduce the damage even if a keylogger steals your password.",
-               "never download unknown programs or open suspicious attachments — they’re a common way keyloggers sneak in."
+                "a keylogger is a type of malware that records every keystroke you type, often used to steal passwords or sensitive info.",
+                "if you suspect a keylogger, run a full antivirus scan and avoid typing personal data until you're sure you're clean.",
+                "keyloggers can be hardware or software-based. always be cautious when using public or shared computers.",
+                "using two-factor authentication can reduce the damage even if a keylogger steals your password.",
+                "never download unknown programs or open suspicious attachments — they’re a common way keyloggers sneak in."
             },
 
             ["trojan horse"] = new List<string>
@@ -157,7 +203,7 @@ namespace ST10444262_Part3.Backend.ChatBot_Responses
         /// </summary>
         public static readonly List<string> PositiveKeywords = new()
         {
-            "great", "awesome", "good", "cool", "nice", "helpful","happy","excited","love"
+            "great", "awesome", "good", "cool", "nice", "helpful", "happy", "excited", "love"
         };
 
         /// <summary>
@@ -165,8 +211,36 @@ namespace ST10444262_Part3.Backend.ChatBot_Responses
         /// </summary>
         public static readonly List<string> NegativeKeywords = new()
         {
-            "not working", "hate", "frustrated", "useless", "bad", "annoying", "confused", "angry","scared"
+            "not working", "hate", "frustrated", "useless", "bad", "annoying", "confused", "angry", "scared"
         };
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Sentiment-based responses (multiple variations for variety).
+        /// </summary>
+        public static readonly Dictionary<string, List<string>> SentimentResponses = new()
+        {
+            ["positive"] = new List<string>
+            {
+                "I'm glad to hear that! 😊",
+                "That’s wonderful to hear! 😄",
+                "Awesome! Thanks for sharing that! 🌟",
+                "That’s great news! 👏",
+                "I’m happy you’re feeling that way! 😃"
+            },
+            ["negative"] = new List<string>
+            {
+                "I'm sorry you're feeling that way. Let me try to help. 🙁",
+                "That sounds tough… I’m here to help however I can. 💙",
+                "I’m really sorry to hear that. You’re not alone. 🌱",
+                "That must be hard — I’m here for you. 🫂",
+                "I understand, and I’m here to support you. 🌦️"
+            },
+            ["neutral"] = new List<string>
+            {
+                "" // No extra response for neutral sentiment
+            }
+        };
+
     }
 }
 //---------------------END OF FILE------------------------------------------------------------------//

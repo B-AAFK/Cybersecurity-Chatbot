@@ -47,6 +47,9 @@ References and AI Disclosure:
 - Searching a Dictionary
   https://stackoverflow.com/questions/2444033/get-dictionary-key-by-value
 
+- Regular Expressions
+  https://youtu.be/_hxUligdHlY?feature=shared
+
 - Disclosure of AI Usage in my Assessment.
   Sections:  Lines in Response.cs 12-153
   Name of AI tool: ChatGPT 4o
