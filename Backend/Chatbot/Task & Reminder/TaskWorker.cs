@@ -11,7 +11,7 @@ namespace ST10444262_Part3.Backend.Chatbot.Task___Reminder
         /// <summary>
         /// Create TaskItem object as a list
         /// </summary>
-        private List<TaskItem> userTasks = new();
+        public List<TaskItem> userTasks = new();
         //------------------------------------------------------------------------------------------//
         /// <summary>
         /// Adds the users task and returns a success message after added
@@ -96,6 +96,7 @@ namespace ST10444262_Part3.Backend.Chatbot.Task___Reminder
 
             return due;
         }
+        //------------------------------------------------------------------------------------------//
     }
 }
 //---------------------END OF FILE------------------------------------------------------------------//

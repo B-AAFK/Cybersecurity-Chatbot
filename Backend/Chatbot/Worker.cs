@@ -1,21 +1,25 @@
-﻿using Microsoft.VisualBasic.ApplicationServices;
+﻿using Microsoft.VisualBasic;
+using Microsoft.VisualBasic.ApplicationServices;
 using ST10444262_Part3.Backend.Chatbot.Cybersecurity_Quiz;
+using ST10444262_Part3.Backend.Chatbot.SimpleNLP;
 using ST10444262_Part3.Backend.Chatbot.Task___Reminder;
 using ST10444262_Part3.Backend.ChatBot_Responses;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Microsoft.VisualBasic;
+using ST10444262_Part3.Backend.Chatbot.Activity_Log;
 
 namespace ST10444262_Part3.Backend.Chatbot
 {
     internal class Worker
     {
         //Create a Random object so that messages can be randomized
-        private readonly Random random = new Random();
+        public readonly Random random = new Random();
 
         //Create User Object so that name can be added into it
         public readonly User myUser = new User();
@@ -27,14 +31,17 @@ namespace ST10444262_Part3.Backend.Chatbot
         public QuizWorker quizWorker = new QuizWorker();
 
         //create textmatch object
-        public TextMatch myText = new TextMatch();
+        private TextMatch myText = new TextMatch();
+
+        //Create Activity log object
+        public ActivityLog myLog = new ActivityLog();
 
         //------------------------------------------------------------------------------------------//
         /// <summary>
         ///     Chatbot output structure to reduce code
         /// </summary>
         /// <param name="output"></param>
-        public void ChatbotDisplay(string output, RichTextBox chatBox)
+        public static void ChatbotDisplay(string output, RichTextBox chatBox)
         {
             // Optional: Set text color to make bot messages stand out
             chatBox.SelectionColor = Color.DarkRed;
@@ -162,6 +169,10 @@ namespace ST10444262_Part3.Backend.Chatbot
                         string firstQuestion = AskQuizQuestion();
                         // Display the first question
                         ChatbotDisplay(firstQuestion, outputBox);
+                        break;
+                    //view the activity log 
+                    case string s when myText.Activity(s):
+                        myLog.DisplayLog(myUser.UserName, outputBox);
                         break;
 
                     default:
@@ -562,19 +573,55 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// <param name="outputBox"></param>
         private void HandleAddTask(string input, RichTextBox outputBox)
         {
-            // Example input: add task | Enable 2FA | Secure all accounts | remind in 7 days
+            //new style regex, captures title and optional description
+            var match = Regex.Match(input, @".*?(?:(add\s+(a|the)?\s*task)|" +
+                                           @"(add\s+(a|the)?\s*reminder)|" +
+                                           @"(remind\s+(me)?\s*(to|about)?)|" +
+                                           @".*?\bset\b.*?\breminder\b)" +
+                                           @"(?:\s+(?:to|for|about)\s*)?" +
+                                           @"""(?<title>.*?)""" +
+                                           @"(?:\s+""(?<desc>.*?)"")?" +
+                                           @"(?:\s+(?:in|for|remind(?:\s+(me)?)?(?:\s+(to|in|about))?(?:\s+(after)?)?)\s+(?<days>\d+)(?:\s*(?:day|days))?)?", RegexOptions.IgnoreCase);
+            //successful match
+            if (match.Success && match.Groups["title"].Success)
+            {
+                string title = match.Groups["title"].Value.Trim();
+                string description = match.Groups["desc"].Success
+                    ? match.Groups["desc"].Value.Trim()
+                    : title;
+
+                DateTime? reminder = null;
+
+                if (match.Groups["days"].Success && int.TryParse(match.Groups["days"].Value, out int days))
+                {
+                    reminder = DateTime.Now.AddDays(days);
+                }
+
+                ChatbotDisplay(myTasks.AddTask(title, description, reminder), outputBox);
+                //Add task activity
+                myLog.UserActivityLog.Add("Task added at" + " [Timestamp: " + DateTime.Now + "]" + $" Title:{title}, Description: {description}, Reminder: {reminder}");
+                //add task to user task list
+                myUser.Tasks.Add($" Title:{title}, Description: {description}, Reminder: {reminder}");
+                return;
+            }
+
+            // Fallback to old-style "add task | title | description | reminder"
             var parts = input.Split('|');
 
             // Ensure at least title and description are provided
             if (parts.Length < 3)
             {
-                ChatbotDisplay("Please use format: add task | Title | Description | optional: remind in [x] days", outputBox);
+                ChatbotDisplay("Please use one of these formats:\n" +
+                               "- New: add task \"Title\" \"Description\" in [x] days\n" +
+                               "- New: remind me to \"Title\" in [x] days\n" +
+                               "- Old: add task | Title | Description | optional: remind in [x] days",
+                    outputBox);
                 return;
             }
 
-            string title = parts[1].Trim();
-            string description = parts[2].Trim();
-            DateTime? reminder = null;
+            string oldTitle = parts[1].Trim();
+            string oldDescription = parts[2].Trim();
+            DateTime? oldReminder = null;
 
             // Check for optional reminder info
             if (parts.Length >= 4 && parts[3].Trim().ToLower().StartsWith("remind in"))
@@ -584,12 +631,14 @@ namespace ST10444262_Part3.Backend.Chatbot
                 // Try to parse the number of days for the reminder
                 if (int.TryParse(words[2], out int days))
                 {
-                    reminder = DateTime.Now.AddDays(days);
+                    oldReminder = DateTime.Now.AddDays(days);
                 }
             }
 
             // Add task using task manager and display confirmation
-            ChatbotDisplay(myTasks.AddTask(title, description, reminder), outputBox);
+            ChatbotDisplay(myTasks.AddTask(oldTitle, oldDescription, oldReminder), outputBox);
+            //Add task activity
+            myLog.UserActivityLog.Add("Task added at" + " [Timestamp: " + DateTime.Now + "]" + $" Title:{oldTitle}, Description: {oldDescription}, Reminder: {oldReminder}");
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -599,21 +648,30 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// <param name="outputBox"></param>
         private void HandleDeleteTask(string input, RichTextBox outputBox)
         {
-            // Split input and validate format
-            string[] parts = input.Split(' ');
-            if (parts.Length < 3 || !int.TryParse(parts[2], out int taskNumber))
+            var match = Regex.Match(input, @"delete\s+(?:the\s+)?task\s+(?:number\s+)?(\d+)", RegexOptions.IgnoreCase);
+
+            if (!match.Success || !int.TryParse(match.Groups[1].Value, out int taskNumber))
             {
-                ChatbotDisplay("Please use the format: delete task [task number]", outputBox);
+                ChatbotDisplay("Please use a format like: delete task 3", outputBox);
                 return;
             }
 
-            // Convert user-friendly 1-based index to 0-based index
+            // Convert user input to zero-based index
             int index = taskNumber - 1;
 
-            // Delete task and display result
-            string result = myTasks.DeleteTask(index);
+            //Get the task information BEFORE deleting
+            var taskInfo = myUser.Tasks[index];
+
+            var result = myTasks.DeleteTask(index);
+
+            // add to activity log
+            myLog.UserActivityLog.Add($"Task deleted at [Timestamp: {DateTime.Now}], Task Info: {taskInfo}");
+            //remove the task from the list
+            myUser.Tasks.RemoveAt(index);
+
             ChatbotDisplay(result, outputBox);
         }
+
         //------------------------------------------------------------------------------------------//
         /// <summary>
         /// Marks a task as completed based on user input.
@@ -622,20 +680,21 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// <param name="outputBox"></param>
         private void HandleCompleteTask(string input, RichTextBox outputBox)
         {
-            // Split input and validate format
-            string[] parts = input.Split(' ');
-            if (parts.Length < 3 || !int.TryParse(parts[2], out int taskNumber))
+            var match = Regex.Match(input, @"(complete|mark|set).*task.*(\d+).*(completed|done)?", RegexOptions.IgnoreCase);
+
+            //fallback if it doesn't understand
+            if (!match.Success || !int.TryParse(match.Groups[2].Value, out int taskNumber))
             {
-                ChatbotDisplay("Please use the format: complete task [task number]", outputBox);
+                ChatbotDisplay("Please use a format like: complete task 3", outputBox);
                 return;
             }
 
             // Convert user input to zero-based index
             int index = taskNumber - 1;
+            //Add task activity
+            myLog.UserActivityLog.Add("Task completed at" + " [Timestamp: " + DateTime.Now + "]" + myUser.Tasks[index]);
+            ChatbotDisplay(myTasks.CompleteTask(index), outputBox);
 
-            // Complete task and display result
-            string result = myTasks.CompleteTask(index);
-            ChatbotDisplay(result, outputBox);
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -654,7 +713,8 @@ namespace ST10444262_Part3.Backend.Chatbot
         private string AskQuizQuestion()
         {
             var question = quizWorker.GetNextQuestion();
-
+            //Add quiz activity
+            myLog.UserActivityLog.Add("Quiz started at" + " [Timestamp: " + DateTime.Now + "]");
             //fail-safe if there are no question (missing json)
             if (question == null)
             {

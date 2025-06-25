@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 
-namespace ST10444262_Part3.Backend.Chatbot
+namespace ST10444262_Part3.Backend.Chatbot.SimpleNLP
 {
     internal class TextMatch
     {
@@ -81,13 +81,13 @@ namespace ST10444262_Part3.Backend.Chatbot
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
-        /// checks if hte users wants to add a task
+        /// checks if the users wants to add a task
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
         public bool AddTask(string input)
         {
-            return Regex.IsMatch(input, @"add.*task", RegexOptions.IgnoreCase);
+            return Regex.IsMatch(input, @"(?:(add\s+(a|the)?\s*task)|(add\s+(a|the)?\s*reminder)|(remind\s+(me)?\s*(to|about)?)|.*?\bset\b.*?\breminder\b)", RegexOptions.IgnoreCase);
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -107,7 +107,7 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// <returns></returns>
         public bool CompleteTask(string input)
         {
-            return Regex.IsMatch(input, @"complete.*task", RegexOptions.IgnoreCase);
+            return Regex.IsMatch(input, @"(complete|mark|set).*task.*(\d+).*(completed|done)?", RegexOptions.IgnoreCase);
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -128,6 +128,16 @@ namespace ST10444262_Part3.Backend.Chatbot
         public bool StartQuiz(string input)
         {
             return Regex.IsMatch(input, @"(start|begin|launch|initiate).*(quiz|test|challenge|questions?)", RegexOptions.IgnoreCase);
+        }
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// Checks if the user wants to view their activity log
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public bool Activity(string input)
+        {
+            return Regex.IsMatch(input, @"(show|view|what have).*(activity|done for me)", RegexOptions.IgnoreCase);
         }
     }
 

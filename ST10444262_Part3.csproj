@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Backend\Chatbot\Activity Log\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <EmbeddedResource Include="ChatbotWelcome.wav" />
   </ItemGroup>
 

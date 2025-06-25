@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ST10444262_Part3.Backend.Chatbot.Task___Reminder;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -63,6 +64,11 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// the score for the quiz
         /// </summary>
         public int QuizScore { get; set; } = 0;
+        //------------------------------------------------------------------------------------------//
+        /// <summary>
+        /// store task to be displayed for activity
+        /// </summary>
+        public List<string> Tasks = new List<string>();
 
     }
 }

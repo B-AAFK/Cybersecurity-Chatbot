@@ -1,7 +1,8 @@
-﻿using ST10444262_Part3.Backend.Chatbot;
+﻿using Microsoft.VisualBasic.Logging;
+using ST10444262_Part3.Backend.Chatbot;
 using ST10444262_Part3.Backend.ChatBot_Responses;
-using System;
 using ST10444262_Part3.Backend.Home;
+using System;
 
 namespace ST10444262_Part3
 {
@@ -81,7 +82,7 @@ namespace ST10444262_Part3
                 myWorker.myUser.userQuestionHistory.Add(userInput);
                 // Check the answer to the current question
                 var (isCorrect, feedback) = myWorker.quizWorker.CheckAnswer(userInput);
-                myWorker.ChatbotDisplay(feedback, outputBox);
+                Worker.ChatbotDisplay(feedback, outputBox);
 
                 // Increase score if correct
                 if (isCorrect)
@@ -95,7 +96,10 @@ namespace ST10444262_Part3
                 {
                     myWorker.myUser.IsInQuiz = false;
                     //Displays the score and feedback
-                    myWorker.ChatbotDisplay($"🎉 Quiz complete! Your score: {myWorker.myUser.QuizScore} /15 \n{myWorker.QuizScoreReturn()}", outputBox);
+                    Worker.ChatbotDisplay($"🎉 Quiz complete! Your score: {myWorker.myUser.QuizScore} /15 \n{myWorker.QuizScoreReturn()}", outputBox);
+
+                    //Add quiz activity
+                    myWorker.myLog.UserActivityLog.Add("Quiz ended at" + " [Timestamp: " + DateTime.Now + "]" + $"Score : {myWorker.myUser.QuizScore} /15 {myWorker.QuizScoreReturn()}");
                 }
                 else
                 {
@@ -104,7 +108,7 @@ namespace ST10444262_Part3
                     {
                         fullMessage += $"{choice.Key.ToUpper()}: {choice.Value}\n";
                     }
-                    myWorker.ChatbotDisplay(fullMessage.Trim(), outputBox);
+                    Worker.ChatbotDisplay(fullMessage.Trim(), outputBox);
                 }
 
                 return;
@@ -121,13 +125,13 @@ namespace ST10444262_Part3
                 if (userInput == "yes")
                 {
                     string followUp = myWorker.GetFollowUpResponseForTopic();
-                    myWorker.ChatbotDisplay("Awesome! Here's more about " + myWorker.myUser.Topic + ":\n" +
+                    Worker.ChatbotDisplay("Awesome! Here's more about " + myWorker.myUser.Topic + ":\n" +
                                             followUp + "\n" +
                                             Response.RePromptUserOutput[random.Next(Response.RePromptUserOutput.Count)], outputBox);
                 }
                 else
                 {
-                    myWorker.ChatbotDisplay("That's alright, I'll take that as a no.\n" +
+                    Worker.ChatbotDisplay("That's alright, I'll take that as a no.\n" +
                                             Response.RePromptUserOutput[random.Next(Response.RePromptUserOutput.Count)],
                         outputBox);
                 }
@@ -274,7 +278,7 @@ namespace ST10444262_Part3
             var dueTasks = myWorker.CheckReminders();
             foreach (var reminder in dueTasks)
             {
-                myWorker.ChatbotDisplay($"🔔 Reminder: \"{reminder.Title}\" is due!\n{reminder.Description}", RichTxtChatbot);
+                Worker.ChatbotDisplay($"🔔 Reminder: \"{reminder.Title}\" is due!\n{reminder.Description}", RichTxtChatbot);
             }
         }
         //------------------------------------------------------------------------------------------//
