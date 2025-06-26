@@ -85,10 +85,11 @@
             tabControl1.Controls.Add(Login);
             tabControl1.Controls.Add(SignUp);
             tabControl1.Controls.Add(Welcome);
+            tabControl1.ItemSize = new Size(0, 1);
             tabControl1.Location = new Point(156, 42);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(643, 405);
+            tabControl1.Size = new Size(733, 483);
             tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.TabIndex = 0;
             // 
@@ -99,10 +100,10 @@
             Home.BorderStyle = BorderStyle.Fixed3D;
             Home.Controls.Add(btnSignUp);
             Home.Controls.Add(btnLogin);
-            Home.Location = new Point(4, 24);
+            Home.Location = new Point(4, 5);
             Home.Name = "Home";
             Home.Padding = new Padding(3);
-            Home.Size = new Size(635, 377);
+            Home.Size = new Size(725, 474);
             Home.TabIndex = 0;
             Home.Text = "Home";
             // 
@@ -110,7 +111,7 @@
             // 
             btnSignUp.BackColor = Color.LightBlue;
             btnSignUp.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSignUp.Location = new Point(208, 195);
+            btnSignUp.Location = new Point(262, 194);
             btnSignUp.Name = "btnSignUp";
             btnSignUp.Size = new Size(183, 40);
             btnSignUp.TabIndex = 1;
@@ -122,7 +123,7 @@
             // 
             btnLogin.BackColor = Color.LightBlue;
             btnLogin.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogin.Location = new Point(208, 108);
+            btnLogin.Location = new Point(262, 108);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(183, 40);
             btnLogin.TabIndex = 0;
@@ -135,10 +136,10 @@
             Chatbot.Controls.Add(btnEnter);
             Chatbot.Controls.Add(txtUserInput);
             Chatbot.Controls.Add(RichTxtChatbot);
-            Chatbot.Location = new Point(4, 24);
+            Chatbot.Location = new Point(4, 5);
             Chatbot.Name = "Chatbot";
             Chatbot.Padding = new Padding(3);
-            Chatbot.Size = new Size(635, 377);
+            Chatbot.Size = new Size(725, 474);
             Chatbot.TabIndex = 3;
             Chatbot.Text = "Chatbot";
             Chatbot.UseVisualStyleBackColor = true;
@@ -146,7 +147,7 @@
             // btnEnter
             // 
             btnEnter.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEnter.Location = new Point(374, 278);
+            btnEnter.Location = new Point(613, 396);
             btnEnter.Name = "btnEnter";
             btnEnter.Size = new Size(75, 34);
             btnEnter.TabIndex = 3;
@@ -157,9 +158,9 @@
             // txtUserInput
             // 
             txtUserInput.BackColor = SystemColors.InactiveCaption;
-            txtUserInput.Location = new Point(21, 286);
+            txtUserInput.Location = new Point(21, 396);
             txtUserInput.Name = "txtUserInput";
-            txtUserInput.Size = new Size(308, 23);
+            txtUserInput.Size = new Size(575, 23);
             txtUserInput.TabIndex = 2;
             // 
             // RichTxtChatbot
@@ -168,7 +169,7 @@
             RichTxtChatbot.Location = new Point(21, 6);
             RichTxtChatbot.Name = "RichTxtChatbot";
             RichTxtChatbot.ReadOnly = true;
-            RichTxtChatbot.Size = new Size(545, 262);
+            RichTxtChatbot.Size = new Size(687, 365);
             RichTxtChatbot.TabIndex = 1;
             RichTxtChatbot.Text = "";
             // 
@@ -181,10 +182,10 @@
             Login.Controls.Add(lblUsername);
             Login.Controls.Add(txtPassword);
             Login.Controls.Add(TxtUserName);
-            Login.Location = new Point(4, 24);
+            Login.Location = new Point(4, 5);
             Login.Name = "Login";
             Login.Padding = new Padding(3);
-            Login.Size = new Size(635, 377);
+            Login.Size = new Size(725, 474);
             Login.TabIndex = 5;
             Login.Text = "Login";
             Login.UseVisualStyleBackColor = true;
@@ -192,7 +193,7 @@
             // btnLoginBack
             // 
             btnLoginBack.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLoginBack.Location = new Point(456, 321);
+            btnLoginBack.Location = new Point(549, 400);
             btnLoginBack.Name = "btnLoginBack";
             btnLoginBack.Size = new Size(149, 35);
             btnLoginBack.TabIndex = 6;
@@ -268,10 +269,10 @@
             SignUp.Controls.Add(lblUserSignup);
             SignUp.Controls.Add(btnUserBack);
             SignUp.Controls.Add(btnSignupConfirm);
-            SignUp.Location = new Point(4, 24);
+            SignUp.Location = new Point(4, 5);
             SignUp.Name = "SignUp";
             SignUp.Padding = new Padding(3);
-            SignUp.Size = new Size(635, 377);
+            SignUp.Size = new Size(725, 474);
             SignUp.TabIndex = 6;
             SignUp.Text = "SignUp";
             SignUp.UseVisualStyleBackColor = true;
@@ -357,7 +358,7 @@
             // btnUserBack
             // 
             btnUserBack.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUserBack.Location = new Point(456, 321);
+            btnUserBack.Location = new Point(549, 400);
             btnUserBack.Name = "btnUserBack";
             btnUserBack.Size = new Size(149, 35);
             btnUserBack.TabIndex = 1;
@@ -380,10 +381,10 @@
             // 
             Welcome.Controls.Add(btnLogout);
             Welcome.Controls.Add(lblWelcome);
-            Welcome.Location = new Point(4, 24);
+            Welcome.Location = new Point(4, 5);
             Welcome.Name = "Welcome";
             Welcome.Padding = new Padding(3);
-            Welcome.Size = new Size(635, 377);
+            Welcome.Size = new Size(725, 474);
             Welcome.TabIndex = 7;
             Welcome.Text = "Welcome";
             Welcome.UseVisualStyleBackColor = true;
@@ -391,7 +392,7 @@
             // btnLogout
             // 
             btnLogout.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.Location = new Point(46, 320);
+            btnLogout.Location = new Point(46, 393);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(149, 35);
             btnLogout.TabIndex = 1;
@@ -403,7 +404,7 @@
             // 
             lblWelcome.AutoSize = true;
             lblWelcome.Font = new Font("Unispace", 23.9999962F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblWelcome.Location = new Point(46, 79);
+            lblWelcome.Location = new Point(130, 183);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(157, 39);
             lblWelcome.TabIndex = 0;
@@ -412,9 +413,9 @@
             // btnHome
             // 
             btnHome.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnHome.Location = new Point(13, 145);
+            btnHome.Location = new Point(12, 160);
             btnHome.Name = "btnHome";
-            btnHome.Size = new Size(127, 23);
+            btnHome.Size = new Size(127, 34);
             btnHome.TabIndex = 1;
             btnHome.Text = "Home";
             btnHome.UseVisualStyleBackColor = true;
@@ -423,9 +424,9 @@
             // btnChatbot
             // 
             btnChatbot.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnChatbot.Location = new Point(14, 193);
+            btnChatbot.Location = new Point(14, 230);
             btnChatbot.Name = "btnChatbot";
-            btnChatbot.Size = new Size(126, 23);
+            btnChatbot.Size = new Size(126, 34);
             btnChatbot.TabIndex = 4;
             btnChatbot.Text = "Chatbot";
             btnChatbot.UseVisualStyleBackColor = true;
@@ -437,7 +438,7 @@
             btnExit.FlatStyle = FlatStyle.System;
             btnExit.Font = new Font("Ebrima", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnExit.ForeColor = SystemColors.ActiveCaptionText;
-            btnExit.Location = new Point(14, 400);
+            btnExit.Location = new Point(12, 478);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(126, 23);
             btnExit.TabIndex = 6;
@@ -472,7 +473,7 @@
             lblLogged.BackColor = SystemColors.ActiveCaptionText;
             lblLogged.Font = new Font("Unispace", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblLogged.ForeColor = SystemColors.ControlLightLight;
-            lblLogged.Location = new Point(12, 249);
+            lblLogged.Location = new Point(14, 311);
             lblLogged.Name = "lblLogged";
             lblLogged.Size = new Size(70, 14);
             lblLogged.TabIndex = 9;
@@ -490,7 +491,7 @@
             lblDateTime.BackColor = SystemColors.ActiveCaptionText;
             lblDateTime.Font = new Font("Unispace", 6.749999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDateTime.ForeColor = SystemColors.ControlLightLight;
-            lblDateTime.Location = new Point(588, 12);
+            lblDateTime.Location = new Point(709, 12);
             lblDateTime.Name = "lblDateTime";
             lblDateTime.Size = new Size(59, 11);
             lblDateTime.TabIndex = 10;
@@ -501,7 +502,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(0, 0, 64);
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(901, 537);
             Controls.Add(pctboxLogo);
             Controls.Add(lblDateTime);
             Controls.Add(lblLogged);

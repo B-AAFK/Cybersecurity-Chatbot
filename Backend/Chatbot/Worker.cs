@@ -599,9 +599,9 @@ namespace ST10444262_Part3.Backend.Chatbot
 
                 ChatbotDisplay(myTasks.AddTask(title, description, reminder), outputBox);
                 //Add task activity
-                myLog.UserActivityLog.Add("Task added at" + " [Timestamp: " + DateTime.Now + "]" + $" Title:{title}, Description: {description}, Reminder: {reminder}");
+                myLog.UserActivityLog.Add($"Task added : Title:{title}, Reminder: {reminder} " + "at [Timestamp: " + DateTime.Now + "]");
                 //add task to user task list
-                myUser.Tasks.Add($" Title:{title}, Description: {description}, Reminder: {reminder}");
+                myUser.Tasks.Add($" Title:{title}, Reminder: {reminder}");
                 return;
             }
 
@@ -638,7 +638,7 @@ namespace ST10444262_Part3.Backend.Chatbot
             // Add task using task manager and display confirmation
             ChatbotDisplay(myTasks.AddTask(oldTitle, oldDescription, oldReminder), outputBox);
             //Add task activity
-            myLog.UserActivityLog.Add("Task added at" + " [Timestamp: " + DateTime.Now + "]" + $" Title:{oldTitle}, Description: {oldDescription}, Reminder: {oldReminder}");
+            myLog.UserActivityLog.Add($"Task added : Title:{oldTitle}, Reminder: {oldReminder} " + " at [Timestamp: " + DateTime.Now + "]");
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -665,7 +665,7 @@ namespace ST10444262_Part3.Backend.Chatbot
             var result = myTasks.DeleteTask(index);
 
             // add to activity log
-            myLog.UserActivityLog.Add($"Task deleted at [Timestamp: {DateTime.Now}], Task Info: {taskInfo}");
+            myLog.UserActivityLog.Add("Task Deleted : " + myUser.Tasks[index] + " at [Timestamp: " + DateTime.Now + "]");
             //remove the task from the list
             myUser.Tasks.RemoveAt(index);
 
@@ -692,7 +692,7 @@ namespace ST10444262_Part3.Backend.Chatbot
             // Convert user input to zero-based index
             int index = taskNumber - 1;
             //Add task activity
-            myLog.UserActivityLog.Add("Task completed at" + " [Timestamp: " + DateTime.Now + "]" + myUser.Tasks[index]);
+            myLog.UserActivityLog.Add("Task completed : " + myUser.Tasks[index] + " at [Timestamp: " + DateTime.Now + "]");
             ChatbotDisplay(myTasks.CompleteTask(index), outputBox);
 
         }

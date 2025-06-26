@@ -26,7 +26,7 @@ namespace ST10444262_Part3.Backend.Chatbot
         /// <summary>
         /// Shows the menu
         /// </summary>
-        public void ShowMenu(RichTextBox outputBox)
+        public void ShowMenu(RichTextBox outputBox, bool flag)
         {
 
             //Chatbot logo
@@ -41,11 +41,14 @@ namespace ST10444262_Part3.Backend.Chatbot
             outputBox.AppendText("╚══════════════════════════════════════════════╝\n\n");
             outputBox.SelectionColor = outputBox.ForeColor;
 
-
-            //Call the Play both audio methods
-            PlayWelcome();
+            //ensures audio is only played once when the user opens the chatbot closes and returns
+            if (flag == false)
+            {
+                //Call the PlayWelcome audio method
+                PlayWelcome();
+            }
+            //Call the PlayJingle audio method
             PlayJingle();
-
 
             //Create Worker Object 
             Worker myWorker = new Worker();

@@ -13,7 +13,9 @@ namespace ST10444262_Part3
         //Create a Random object so that messages can be randomized
         private readonly Random random = new Random();
         //create object to call method
-        private Background myBackground;
+        private Background myBackground = new Background();
+        //create flag for when chatbot is initially opened
+        private bool ChatbotFlag = false;
         //------------------------------------------------------------------------------------------//
 
         public Form1()
@@ -23,7 +25,9 @@ namespace ST10444262_Part3
             tabControl1.SelectedIndex = 0;
             //hide the logged label
             lblLogged.Visible = false;
-            //Disable all buttons
+            //Disable all buttons and hide them
+            btnHome.Hide();
+            btnChatbot.Hide();
             btnHome.Enabled = false;
             btnChatbot.Enabled = false;
 
@@ -41,8 +45,10 @@ namespace ST10444262_Part3
             txtUserInput.Select();
 
             //Call the chatbot and initiate the chat
-            myBackground = new Background();
-            myBackground.ShowMenu(RichTxtChatbot);
+            myBackground.ShowMenu(RichTxtChatbot,ChatbotFlag);
+            //Set flag as chatbot has been opened
+            ChatbotFlag = true;
+
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -57,6 +63,9 @@ namespace ST10444262_Part3
             //Clear the field
             txtUserInput.Clear();
             txtUserInput.Select();
+            //Automatically scroll to bottom of rich
+            RichTxtChatbot.SelectionStart = RichTxtChatbot.Text.Length;
+            RichTxtChatbot.ScrollToCaret();
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -172,6 +181,8 @@ namespace ST10444262_Part3
                 txtSignupPassword.Text = "";
                 txtSignupConfirmPass.Text = "";
                 //Enable all buttons
+                btnHome.Show();
+                btnChatbot.Show();
                 btnHome.Enabled = true;
                 btnChatbot.Enabled = true;
             }
@@ -217,6 +228,8 @@ namespace ST10444262_Part3
                 TxtUserName.Text = "";
                 txtPassword.Text = "";
                 //Enable all buttons
+                btnHome.Show();
+                btnChatbot.Show();
                 btnHome.Enabled = true;
                 btnChatbot.Enabled = true;
 
@@ -263,6 +276,13 @@ namespace ST10444262_Part3
             //changes the lblLogged
             lblLogged.Text = "";
             lblLogged.Visible = false;
+            //Disable all buttons and hide them
+            btnHome.Hide();
+            btnChatbot.Hide();
+            btnHome.Enabled = false;
+            btnChatbot.Enabled = false;
+            //set flag to false as new user
+            ChatbotFlag = false;
         }
         //------------------------------------------------------------------------------------------//
         /// <summary>
@@ -301,6 +321,12 @@ namespace ST10444262_Part3
             tabControl1.SelectedIndex = 4;
             //clear the richtextbox
             RichTxtChatbot.Clear();
+            //Ensure the quiz doesn't keep going
+            myWorker.myUser.IsInQuiz = false;
+            //reset quiz score
+            myWorker.myUser.QuizScore = 0;
+            //Clear the field
+            txtUserInput.Clear();
         }
     }
 

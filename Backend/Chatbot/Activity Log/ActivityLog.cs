@@ -37,12 +37,17 @@ namespace ST10444262_Part3.Backend.Chatbot.Activity_Log
             outputBox.SelectionColor = Color.Green;
             outputBox.AppendText("╭───────────── " + UserName + "'s Chat History ─────────────╮\n");
 
+            // If more than 10, skip the oldest
+            int skipCount = Math.Max(0, UserActivityLog.Count - 10);
+            var recentQuestions = UserActivityLog.Skip(skipCount).ToList();
+
             int count = 1;
-            foreach (var question in UserActivityLog)
+            foreach (var activity in UserActivityLog)
             {
                 // Format like a two-column table using padding
-                outputBox.AppendText($"│ {count,2}. {question}\n");
+                outputBox.AppendText($"│ {count,2}. {activity}\n");
                 count++;
+
             }
 
             outputBox.AppendText("╰──────────────────────────────────────────────────────────────╯\n\n");
