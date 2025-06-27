@@ -141,6 +141,10 @@ namespace ST10444262_Part3.Backend.Chatbot
                         //add input to list
                         myUser.userQuestionHistory.Add(Input);
                         break;
+                    //view the activity log 
+                    case string s when myText.Activity(s):
+                        myLog.DisplayLog(myUser.UserName, outputBox);
+                        break;
                     //If the user wants to view their history
                     case string s when myText.History(s):
                         //call the method
@@ -169,10 +173,6 @@ namespace ST10444262_Part3.Backend.Chatbot
                         string firstQuestion = AskQuizQuestion();
                         // Display the first question
                         ChatbotDisplay(firstQuestion, outputBox);
-                        break;
-                    //view the activity log 
-                    case string s when myText.Activity(s):
-                        myLog.DisplayLog(myUser.UserName, outputBox);
                         break;
 
                     default:
